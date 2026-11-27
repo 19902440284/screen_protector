@@ -1,3 +1,7 @@
+## 1.5.5
+
+- Android: detect the AGP version from `com.android.Version` when deciding whether to apply `kotlin-android`, fixing AGP 9's built-in Kotlin detection
+
 ## 1.5.4
 
 - Android: migrate the plugin implementation to Java and support AGP 9 built-in Kotlin
