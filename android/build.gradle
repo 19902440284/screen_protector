@@ -2,6 +2,16 @@ plugins {
     id 'com.android.library'
 }
 
+// Flutter can disable AGP 9's built-in Kotlin support during migration. In that
+// configuration the legacy Kotlin plugin is still required, even on AGP 9+.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+def builtInKotlinProperty = rootProject.findProperty('android.builtInKotlin')
+def builtInKotlinEnabled = builtInKotlinProperty == null ||
+        builtInKotlinProperty.toString().toBoolean()
+if (agpMajor < 9 || !builtInKotlinEnabled) {
+    apply plugin: 'kotlin-android'
+}
+
 rootProject.allprojects {
     repositories {
         google()

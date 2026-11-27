@@ -1,7 +1,8 @@
 ## 1.5.4
 
-- Android: migrate the plugin implementation to Java to remove the Kotlin
-  Gradle Plugin dependency and support AGP 9 built-in Kotlin
+- Android: migrate the plugin implementation to Java and support AGP 9 built-in Kotlin
+- Android: apply `kotlin-android` when AGP < 9 or the consuming project sets
+  `android.builtInKotlin=false`
 
 ## 1.5.3
 
